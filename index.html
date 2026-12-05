@@ -4,11 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zack Goodin · zgood.in</title>
-<meta name="description" content="Zack Goodin, exercise scientist researching the psychophysiology of self-regulation.">
+<meta name="description" content="Zack Goodin is an exercise scientist researching the psychophysiology of self-regulation, and the founder of CONSCIOUS.">
+<meta name="author" content="Zack Goodin">
+<link rel="canonical" href="https://zgood.in/">
 <meta property="og:title" content="Zack Goodin">
 <meta property="og:description" content="Exercise scientist researching the psychophysiology of self-regulation.">
 <meta property="og:url" content="https://zgood.in/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Zack Goodin">
+<meta property="profile:first_name" content="Zack">
+<meta property="profile:last_name" content="Goodin">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Zack Goodin">
+<meta name="twitter:description" content="Exercise scientist researching the psychophysiology of self-regulation.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://zgood.in/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Zack Goodin",
+    "url": "https://zgood.in/",
+    "email": "mailto:zg@zgood.in",
+    "jobTitle": "Exercise Scientist",
+    "description": "Exercise scientist researching the psychophysiology of self-regulation.",
+    "knowsAbout": ["Psychophysiology", "Self-regulation", "Exercise science", "Heart rate variability"],
+    "hasCredential": "NSCA Certified Strength and Conditioning Specialist (CSCS)",
+    "sameAs": ["https://www.linkedin.com/in/zgoodin"]
+  }
+}
+</script>
 <meta name="theme-color" content="#07061a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0820'/%3E%3Cpath d='M32 52C24 42 24 26 32 12c8 14 8 30 0 40Z' fill='none' stroke='%23b9a8ff' stroke-width='3'/%3E%3Cpath d='M32 52C20 48 12 38 10 24c12 4 20 14 22 28Zm0 0c12-4 20-14 22-28-12 4-20 14-22 28Z' fill='none' stroke='%237fa6ff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,7 +127,6 @@
     <g id="petals"></g>
     <circle id="core" cx="200" cy="270" r="5" fill="#cfcae6"/>
   </svg>
-  <div class="breathe">Breathe</div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 
@@ -126,14 +151,10 @@
     </div>
   </section>
 
-  <footer>
-    <div>Connecticut · © <span id="yr">2026</span> Zack Goodin</div>
-  </footer>
 </main>
 
 <script>
 (() => {
-  document.getElementById('yr').textContent = new Date().getFullYear();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cue = document.getElementById('cue');
   const c = document.getElementById('field'), x = c.getContext('2d');
