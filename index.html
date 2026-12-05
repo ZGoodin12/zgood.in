@@ -49,7 +49,7 @@
     font-size:clamp(52px,11vw,150px);line-height:.92}
   h1 em{font-style:normal;color:var(--gold)}
   .role{font-family:"DM Serif Display",Georgia,serif;font-weight:400;
-    font-size:clamp(20px,2.6vw,30px);line-height:1.3;color:#a9a6c2;max-width:30ch}
+    font-size:clamp(17px,2.6vw,30px);line-height:1.3;color:#a9a6c2}
   .role span{color:#d6d3e8}
   .nw{white-space:nowrap}
   .lede{max-width:56ch;font-size:clamp(15px,1.4vw,17px);line-height:1.75;color:var(--muted)}
@@ -81,6 +81,7 @@
   .rise:nth-child(4){animation-delay:.45s}.rise:nth-child(5){animation-delay:.6s}
   @keyframes rise{to{opacity:1;transform:none}}
   @media (max-width:700px){
+    .role{font-size:5.4vw}
     .lotus{right:-30%;top:34%;width:110vw;opacity:.45}
     footer{flex-direction:column}
   }
@@ -111,7 +112,7 @@
 
   <section class="hero">
     <h1 class="rise">Zack<br><em>Goodin</em></h1>
-    <p class="role rise">Exercise scientist researching the <span>psychophysiology of <span class="nw">self-regulation</span></span>.</p>
+    <p class="role rise">Exercise scientist researching the <br><span class="nw">psychophysiology of self-regulation.</span></p>
     <p class="lede rise">I research how physical and mental training shape autonomic and affective regulation. I'm building <strong>CONSCIOUS</strong> to help people align body, mind, and spirit to <strong>choose their reality rather than react to it.</strong></p>
     <div class="links rise">
       <a class="btn primary" href="mailto:zg@zgood.in">
