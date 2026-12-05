@@ -108,7 +108,8 @@
   @keyframes rise{to{opacity:1;transform:none}}
   @media (max-width:700px){
     .role{font-size:5.4vw}
-    .lotus{right:-30%;top:34%;width:110vw;opacity:.45}
+    .lotus{position:relative;right:auto;top:auto;translate:none;width:min(74vw,320px);margin:18px auto -6px}
+    .hero{padding-top:8px}
     footer{flex-direction:column}
   }
   @media (prefers-reduced-motion:reduce){
@@ -120,6 +121,12 @@
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <div class="status"><i class="dot"></i><span>Full site under construction</span></div>
+  </header>
 <div class="lotus" aria-hidden="true">
   <div class="halo" id="halo"></div>
   <svg viewBox="20 40 360 290">
@@ -128,12 +135,6 @@
     <circle id="core" cx="200" cy="270" r="5" fill="#cfcae6"/>
   </svg>
 </div>
-<div class="grain" aria-hidden="true"></div>
-
-<main>
-  <header>
-    <div class="status"><i class="dot"></i><span>Full site under construction</span></div>
-  </header>
 
   <section class="hero">
     <h1 class="rise">Zack<br><em>Goodin</em></h1>
@@ -204,6 +205,20 @@
     rings.forEach((e, i) => { const k = (s / 6 + i / 3) % 1;
       e.setAttribute('rx', 50 + k * 150); e.setAttribute('ry', 8 + k * 24); e.setAttribute('opacity', 1 - k); });
     x.clearRect(0, 0, w, h);
+    // dot field: a slow ripple leaves the lotus with each breath
+    const cr = core.getBoundingClientRect();
+    const ox = (cr.left + cr.width / 2) * dpr, oy = (cr.top + cr.height / 2) * dpr;
+    const gap = 30 * dpr, maxD = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy));
+    const rr = phase * maxD * 1.15, band = 90 * dpr, fade = 1 - phase;
+    for (let gy = gap / 2; gy < h; gy += gap) {
+      for (let gx = gap / 2; gx < w; gx += gap) {
+        const d = Math.hypot(gx - ox, gy - oy);
+        const q = (d - rr) / band;
+        const a = .07 + .28 * Math.exp(-q * q) * fade;
+        x.fillStyle = `rgba(158,147,207,${a})`;
+        x.fillRect(gx - dpr * .75, gy - dpr * .75, dpr * 1.5, dpr * 1.5);
+      }
+    }
     waves.forEach((v, i) => {
       x.beginPath();
       const A = h * v.amp * (.6 + open * .6);
