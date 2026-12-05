@@ -67,7 +67,9 @@
   .lotus .halo{position:absolute;inset:8% 12% 22%;border-radius:50%;
     background:radial-gradient(circle,rgba(88,74,158,.35),rgba(61,82,150,.12) 50%,transparent 72%);filter:blur(12px)}
   .lotus svg{position:relative;width:100%;height:auto;overflow:visible}
-  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
+  .breathe{position:relative;text-align:center;margin-top:6px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
   .cue{display:flex;align-items:center;gap:12px}
   .cue b{font-weight:400;color:var(--muted);min-width:44px}
@@ -97,6 +99,7 @@
     <g id="petals"></g>
     <circle id="core" cx="200" cy="270" r="5" fill="#cfcae6"/>
   </svg>
+  <div class="breathe">Breathe</div>
 </div>
 <div class="grain" aria-hidden="true"></div>
 
@@ -122,7 +125,6 @@
   </section>
 
   <footer>
-    <div class="cue">Breathe</div>
     <div>Connecticut · © <span id="yr">2026</span> Zack Goodin</div>
   </footer>
 </main>
