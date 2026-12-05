@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0722'/%3E%3Cpath d='M32 52C24 42 24 26 32 12c8 14 8 30 0 40Z' fill='%238b6dff'/%3E%3Cpath d='M32 52C20 48 12 38 10 24c12 4 20 14 22 28Zm0 0c12-4 20-14 22-28-12 4-20 14-22 28Z' fill='%234f7cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg1:#0a0722; --bg2:#0b1446;
@@ -37,33 +37,28 @@
     padding:clamp(22px,4.5vw,56px);max-width:1320px;margin:0 auto}
   header{display:flex;justify-content:flex-start;align-items:center}
   .soon{display:inline-flex;align-items:center;gap:12px;
-    font-family:Syne,sans-serif;font-weight:700;font-size:clamp(15px,1.4vw,18px);letter-spacing:.01em;
-    padding:12px 20px;border-radius:14px;color:var(--ink);
-    background:linear-gradient(135deg,rgba(91,75,255,.28),rgba(79,124,255,.22));
-    border:1px solid rgba(143,180,255,.4);box-shadow:0 8px 30px -12px rgba(91,75,255,.8)}
-  .soon i{width:10px;height:10px;border-radius:50%;background:var(--sky);
-    box-shadow:0 0 0 0 rgba(143,180,255,.7);animation:ping 2s ease-out infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(143,180,255,.7)}100%{box-shadow:0 0 0 12px rgba(143,180,255,0)}}
+    font-weight:600;font-size:clamp(15px,1.4vw,17px);letter-spacing:.01em;
+    padding:11px 18px;border-radius:8px;color:var(--ink);
+    background:rgba(255,255,255,.07);border:1px solid rgba(183,166,255,.45)}
+  .soon i{width:9px;height:9px;border-radius:50%;background:#b7a6ff}
   .hero{flex:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;
     gap:clamp(24px,4vw,64px);padding:clamp(32px,6vh,72px) 0}
   .copy{display:grid;gap:clamp(20px,2.6vw,30px)}
-  h1{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.045em;
-    font-size:clamp(60px,10.5vw,152px);line-height:.88}
-  h1 .last{color:var(--violet)}
-  .role{font-family:Syne,sans-serif;font-weight:700;letter-spacing:-.015em;
-    font-size:clamp(21px,2.4vw,32px);line-height:1.2;max-width:30ch}
-  .role b{color:var(--sky);font-weight:700}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(56px,9vw,128px);line-height:.95}
+  h1 .last{color:#b7a6ff}
+  .role{font-weight:500;font-size:clamp(19px,2vw,25px);line-height:1.4;max-width:34ch}
+  .role b{color:var(--sky);font-weight:600}
   .lede{max-width:52ch;font-size:clamp(15px,1.35vw,17.5px);line-height:1.7;color:var(--muted)}
   .lede strong{color:var(--ink);font-weight:600}
   .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:14px;
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:8px;
     text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
     transition:background .3s,transform .3s,border-color .3s}
   .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:rgba(143,180,255,.5)}
-  .btn.primary{background:linear-gradient(135deg,var(--indigo),var(--blue));border:0;
-    box-shadow:0 10px 30px -10px rgba(79,124,255,.7)}
-  .btn.primary:hover{background:linear-gradient(135deg,#6a5bff,#5f8bff)}
+  .btn.primary{background:var(--ink);color:#140d3d;border-color:var(--ink)}
+  .btn.primary:hover{background:#dcd4ff;border-color:#dcd4ff}
   .btn svg{width:17px;height:17px}
 
   .lotus-wrap{position:relative;display:grid;justify-items:center;gap:8px;width:100%}
@@ -73,8 +68,8 @@
   svg.lotus{position:relative;width:100%;max-width:560px;height:auto;overflow:visible}
   .ring{fill:none;stroke:rgba(143,180,255,.35);stroke-width:1.2}
   .breath-label{position:relative;text-align:center}
-  .breath-label .word{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);
-    letter-spacing:-.02em;display:block}
+  .breath-label .word{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(26px,2.6vw,34px);
+    display:block}
   .breath-label .sub{font-size:13px;color:var(--faint);font-weight:500}
   .bar{width:180px;height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:12px auto 0;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--blue));border-radius:4px}
@@ -91,7 +86,6 @@
   }
   @media (prefers-reduced-motion:reduce){
     .in{animation:none;opacity:1;transform:none}
-    .soon i{animation:none}
   }
 </style>
 </head>
@@ -144,7 +138,7 @@
       </svg>
       <div class="breath-label">
         <span class="word" id="cue">Inhale</span>
-        <span class="sub">Breathe with the lotus · 6 breaths a minute</span>
+        <span class="sub">Breathe with the lotus · 6 seconds in, 6 seconds out</span>
         <div class="bar"><i id="prog"></i></div>
       </div>
     </div>
@@ -193,7 +187,7 @@
 
   const cue = document.getElementById('cue'), prog = document.getElementById('prog');
   const halo = document.getElementById('halo'), core = document.getElementById('core');
-  const BREATH = 10;                       // 5s in, 5s out
+  const BREATH = 12;                       // 6s in, 6s out
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
   const lotus = s => {
@@ -210,7 +204,7 @@
     halo.style.transform = `scale(${.8 + open * .3})`;
     halo.style.opacity = .55 + open * .45;
     ringEls.forEach((e, i) => {
-      const k = ((s / 4 + i / 3) % 1);
+      const k = ((s / 6 + i / 3) % 1);
       e.setAttribute('rx', 60 + k * 150); e.setAttribute('ry', 10 + k * 26);
       e.setAttribute('opacity', (1 - k) * .8);
     });
