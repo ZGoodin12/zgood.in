@@ -51,6 +51,7 @@
   .role{font-family:"DM Serif Display",Georgia,serif;font-weight:400;
     font-size:clamp(20px,2.6vw,30px);line-height:1.3;color:#a9a6c2;max-width:30ch}
   .role span{color:#d6d3e8}
+  .nw{white-space:nowrap}
   .lede{max-width:56ch;font-size:clamp(15px,1.4vw,17px);line-height:1.75;color:var(--muted)}
   .lede strong{color:var(--ink);font-weight:400}
   .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
@@ -67,7 +68,7 @@
   .lotus .halo{position:absolute;inset:8% 12% 22%;border-radius:50%;
     background:radial-gradient(circle,rgba(88,74,158,.35),rgba(61,82,150,.12) 50%,transparent 72%);filter:blur(12px)}
   .lotus svg{position:relative;width:100%;height:auto;overflow:visible}
-  .breathe{position:relative;text-align:center;margin-top:6px;
+  .breathe{position:relative;text-align:center;margin-top:-14%;
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
   footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:16px;
     font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -110,7 +111,7 @@
 
   <section class="hero">
     <h1 class="rise">Zack<br><em>Goodin</em></h1>
-    <p class="role rise">Exercise scientist researching the <span>psychophysiology of self-regulation</span>.</p>
+    <p class="role rise">Exercise scientist researching the <span>psychophysiology of <span class="nw">self-regulation</span></span>.</p>
     <p class="lede rise">I research how physical and mental training shape autonomic and affective regulation. I'm building <strong>CONSCIOUS</strong> to help people align body, mind, and spirit to <strong>choose their reality rather than react to it.</strong></p>
     <div class="links rise">
       <a class="btn primary" href="mailto:zg@zgood.in">
