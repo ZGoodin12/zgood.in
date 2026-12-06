@@ -197,26 +197,27 @@
   const rg = document.getElementById('rings');
   const rings = [0,1,2].map(() => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('cx', BX); e.setAttribute('cy', BY + 6); rg.appendChild(e); return e; });
   const halo = document.getElementById('halo'), core = document.getElementById('core');
-  const BREATH = 12; // 6s in, 6s out
-  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const BREATH = 12; // 5s in, 1s hold, 5s out, 1s rest
+  const ease = t => .5 - .5 * Math.cos(Math.PI * t);
   const draw = t => {
-    const s = t / 1000;
-    const phase = (s % BREATH) / BREATH, inhale = phase < .5;
-    const open = inhale ? ease(phase * 2) : 1 - ease((phase - .5) * 2);
+    const s = t / 1000, c = s % BREATH;
+    const open = c < 5 ? ease(c / 5) : c < 6 ? 1 : c < 11 ? 1 - ease((c - 6) / 5) : 0;
     petals.forEach(({el, a}) => {
       const sc = .9 + .12 * open;
       el.setAttribute('transform', `rotate(${a * (.32 + .68 * open)} ${BX} ${BY}) translate(${BX} ${BY}) scale(${sc}) translate(${-BX} ${-BY})`);
     });
     core.setAttribute('r', 4 + open * 5);
     halo.style.transform = `scale(${.8 + open * .3})`; halo.style.opacity = .5 + open * .5;
-    rings.forEach((e, i) => { const k = (s / 6 + i / 3) % 1;
-      e.setAttribute('rx', 50 + k * 150); e.setAttribute('ry', 8 + k * 24); e.setAttribute('opacity', 1 - k); });
+    // rings swell with the inhale and settle with the exhale, all in one rhythm
+    rings.forEach((e, i) => { const k = .45 + .55 * open;
+      e.setAttribute('rx', (62 + i * 58) * k); e.setAttribute('ry', (10 + i * 9) * k);
+      e.setAttribute('opacity', (.9 - i * .25) * (.35 + .65 * open)); });
     x.clearRect(0, 0, w, h);
-    // dot field: a slow ripple leaves the lotus with each breath
+    // dot field: a wave gathers in toward the lotus on the inhale and flows back out on the exhale
     const cr = core.getBoundingClientRect();
     const ox = (cr.left + cr.width / 2) * dpr, oy = (cr.top + cr.height / 2) * dpr;
     const gap = 30 * dpr, maxD = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy));
-    const rr = phase * maxD * 1.15, band = 90 * dpr, fade = 1 - phase;
+    const rr = (1 - open) * maxD * 1.05, band = 90 * dpr, fade = Math.min(1, 4.5 * open * (1 - open));
     for (let gy = gap / 2; gy < h; gy += gap) {
       for (let gx = gap / 2; gx < w; gx += gap) {
         const d = Math.hypot(gx - ox, gy - oy);
