@@ -222,7 +222,7 @@
       for (let gx = gap / 2; gx < w; gx += gap) {
         const d = Math.hypot(gx - ox, gy - oy);
         const q = (d - rr) / band, wv = Math.exp(-q * q) * fade;
-        x.fillStyle = `rgba(178,170,220,${.22 + .5 * wv})`;
+        x.fillStyle = `rgba(178,170,220,${.3 + .5 * wv})`;
         x.beginPath(); x.arc(gx, gy, (1.15 + .85 * wv) * dpr, 0, 6.2832); x.fill();
       }
     }
