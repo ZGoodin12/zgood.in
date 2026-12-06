@@ -65,8 +65,9 @@
     padding:clamp(24px,5vw,56px)}
   header{display:flex;flex-direction:column;align-items:center;justify-content:center}
   .hello{margin-top:10px;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(14px,1.2vw,16px);
-    color:var(--muted);text-decoration:none;letter-spacing:.02em;transition:color .3s}
-  .hello:hover{color:var(--ink)}
+    color:var(--muted);letter-spacing:.02em}
+  .hello a{color:#bdb9d4;text-decoration:none;border-bottom:1px solid rgba(158,147,207,.35);transition:color .3s,border-color .3s}
+  .hello a:hover{color:var(--ink);border-color:rgba(235,233,244,.8)}
   .status{font-family:"DM Serif Display",Georgia,serif;font-style:italic;
     font-size:clamp(18px,1.7vw,22px);color:var(--ink);opacity:.85;
     position:relative;padding-bottom:6px}
@@ -136,7 +137,7 @@
 <main>
   <header>
     <div class="status">full site under construction...</div>
-    <a class="hello" href="mailto:hi@zgood.in">hi@zgood.in</a>
+    <div class="hello"><a href="mailto:hi@zgood.in">email</a> or <a href="sms:hi@zgood.in">imessage</a> hi@zgood.in</div>
   </header>
 <div class="lotus" aria-hidden="true">
   <div class="halo" id="halo"></div>
