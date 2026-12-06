@@ -89,8 +89,8 @@
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:4px;
     text-decoration:none;font-size:14px;letter-spacing:.02em;color:var(--ink);
     border:1px solid rgba(236,235,230,.18);background:rgba(236,235,230,.03);
-    transition:border-color .4s,background .4s,transform .4s}
-  .btn:hover{border-color:rgba(158,147,207,.7);background:rgba(158,147,207,.08)}
+    transition:border-color .4s,background .4s,box-shadow .5s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover{border-color:rgba(158,147,207,.7);background:rgba(158,147,207,.08);box-shadow:0 0 28px rgba(158,147,207,.16)}
   .btn.primary{background:var(--ink);color:#0e0a2a;border-color:var(--ink);font-weight:500}
   .btn.primary:hover{background:#cfcae6;border-color:#cfcae6}
   .btn svg{width:16px;height:16px}
@@ -197,17 +197,37 @@
   const rg = document.getElementById('rings');
   const rings = [0,1,2].map(() => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('cx', BX); e.setAttribute('cy', BY + 6); rg.appendChild(e); return e; });
   const halo = document.getElementById('halo'), core = document.getElementById('core');
+  // gentle cursor response (mouse only): dots part, lotus drifts and opens a touch, buttons lean in
+  const fine = matchMedia('(pointer:fine)').matches && !reduce;
+  const lotusEl = document.querySelector('.lotus');
+  let mx = -1e4, my = -1e4, sx = -1e4, sy = -1e4, near = 0;
+  if (fine) {
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    document.addEventListener('mouseleave', () => { mx = my = -1e4; });
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .2}px)`; });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+    });
+  }
   const BREATH = 12; // 5s in, 1s hold, 5s out, 1s rest
   const ease = t => .5 - .5 * Math.cos(Math.PI * t);
   const draw = t => {
     const s = t / 1000, c = s % BREATH;
     const open = c < 5 ? ease(c / 5) : c < 6 ? 1 : c < 11 ? 1 - ease((c - 6) / 5) : 0;
+    if (fine) {
+      if (mx > -1e3) { if (sx < -1e3) { sx = mx; sy = my; } sx += (mx - sx) * .07; sy += (my - sy) * .07; } else sx = sy = -1e4;
+      const lr = lotusEl.getBoundingClientRect(), lcx = lr.left + lr.width / 2, lcy = lr.top + lr.height / 2, on = sx > -1e3;
+      near += ((on ? Math.max(0, 1 - Math.hypot(sx - lcx, sy - lcy) / (lr.width * .75)) : 0) - near) * .04;
+      lotusEl.style.transform = on ? `translate3d(${(sx - lcx) / innerWidth * 16}px,${(sy - lcy) / innerHeight * 12}px,0)` : '';
+    }
+    const op = open + near * .09;
     petals.forEach(({el, a}) => {
-      const sc = .9 + .12 * open;
-      el.setAttribute('transform', `rotate(${a * (.32 + .68 * open)} ${BX} ${BY}) translate(${BX} ${BY}) scale(${sc}) translate(${-BX} ${-BY})`);
+      const sc = .9 + .12 * op;
+      el.setAttribute('transform', `rotate(${a * (.32 + .68 * op)} ${BX} ${BY}) translate(${BX} ${BY}) scale(${sc}) translate(${-BX} ${-BY})`);
     });
     core.setAttribute('r', 4 + open * 5);
-    halo.style.transform = `scale(${.8 + open * .3})`; halo.style.opacity = .5 + open * .5;
+    halo.style.transform = `scale(${.8 + open * .3})`; halo.style.opacity = Math.min(1, .5 + open * .5 + near * .25);
     // rings swell with the inhale and settle with the exhale, all in one rhythm
     rings.forEach((e, i) => { const k = .45 + .55 * open;
       e.setAttribute('rx', (62 + i * 58) * k); e.setAttribute('ry', (10 + i * 9) * k);
@@ -222,8 +242,10 @@
       for (let gx = gap / 2; gx < w; gx += gap) {
         const d = Math.hypot(gx - ox, gy - oy);
         const q = (d - rr) / band, wv = Math.exp(-q * q) * fade;
-        x.fillStyle = `rgba(178,170,220,${.3 + .5 * wv})`;
-        x.beginPath(); x.arc(gx, gy, (1.15 + .85 * wv) * dpr, 0, 6.2832); x.fill();
+        const ddx = gx - sx * dpr, ddy = gy - sy * dpr, md = Math.hypot(ddx, ddy) || 1, R = 160 * dpr;
+        const m = md < R ? (1 - md / R) * (1 - md / R) : 0, push = m * 7 * dpr;
+        x.fillStyle = `rgba(178,170,220,${.3 + .5 * wv + .3 * m})`;
+        x.beginPath(); x.arc(gx + ddx / md * push, gy + ddy / md * push, (1.15 + .85 * wv + .7 * m) * dpr, 0, 6.2832); x.fill();
       }
     }
     waves.forEach((v, i) => {
