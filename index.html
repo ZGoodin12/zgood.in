@@ -36,6 +36,7 @@
 }
 </script>
 <meta name="theme-color" content="#07061a">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0820'/%3E%3Cpath d='M32 52C24 42 24 26 32 12c8 14 8 30 0 40Z' fill='none' stroke='%23b9a8ff' stroke-width='3'/%3E%3Cpath d='M32 52C20 48 12 38 10 24c12 4 20 14 22 28Zm0 0c12-4 20-14 22-28-12 4-20 14-22 28Z' fill='none' stroke='%237fa6ff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +50,7 @@
   html,body{height:100%}
   html{background:#07061a}
   body{
-    background:linear-gradient(160deg,#07061a 0%,#0e0a2a 50%,#0a1030 100%) fixed; color:var(--ink);
+    background:#07061a linear-gradient(160deg,#07061a 0%,#0e0a2a 50%,#0a1030 100%) fixed; color:var(--ink);
     font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
     font-weight:400; -webkit-font-smoothing:antialiased;
     overflow-x:hidden; min-height:100svh;
@@ -62,6 +63,11 @@
     filter:blur(10px)}
   .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* Safari on iPhone tints its status bar and toolbar from solid fixed strips at the screen edges */
+  .edge{position:fixed;left:0;right:0;min-height:12px;z-index:5;pointer-events:none;display:none}
+  .edge.top{top:-8px;background:#07061a}
+  .edge.bottom{bottom:-8px;background:#0b0d2c}
+  @supports (-webkit-touch-callout:none){@media (width < 768px){.edge{display:block}}}
   main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;
     padding:clamp(24px,5vw,56px)}
   header{display:flex;align-items:center;justify-content:center}
@@ -141,6 +147,8 @@
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="edge top" aria-hidden="true"></div>
+<div class="edge bottom" aria-hidden="true"></div>
 
 <main>
   <header>
