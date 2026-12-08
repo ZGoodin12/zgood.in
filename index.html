@@ -47,6 +47,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
+  html{background:#07061a}
   body{
     background:linear-gradient(160deg,#07061a 0%,#0e0a2a 50%,#0a1030 100%) fixed; color:var(--ink);
     font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -120,7 +121,7 @@
     .lede{font-size:15px;line-height:1.65;max-width:none}
     .lede span{text-wrap:pretty}
     .lede span + span{margin-top:.7em}
-    main{gap:18px}
+    main{gap:18px;padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px))}
     .lotus{position:relative;right:auto;top:auto;translate:none;margin:auto auto 0;
       width:min(80vw,320px);width:clamp(220px,calc((100svh - 450px) * 1.7),min(92vw,420px))}
     .lotus svg{display:block;margin:-16% 0 -6%}
