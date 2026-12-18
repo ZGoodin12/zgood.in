@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>render</title>
+<style>body{background:#222;color:#eee;font:12px monospace;margin:8px}.f{display:inline-block;vertical-align:top;margin:6px}iframe{border:1px solid #555;display:block;background:#000}pre{white-space:pre-wrap;max-width:420px}</style></head><body>
+<div id="out"></div>
+<script>
+const q=new URLSearchParams(location.search), c=q.get('c'), sizes=(q.get('s')||'375x667').split(',');
+const base=location.href.replace(/_render\.html.*$/,'');
+const src=base+'index.html';
+sizes.forEach(sz=>{const [w,h]=sz.split('x').map(Number);const d=document.createElement('div');d.className='f';
+d.innerHTML=`<b>${sz}</b>`;const f=document.createElement('iframe');f.width=w;f.height=h;f.src=src;d.appendChild(f);
+const pre=document.createElement('pre');d.appendChild(pre);document.getElementById('out').appendChild(d);
+f.onload=()=>setTimeout(()=>{try{const doc=f.contentDocument,L=doc.querySelector('.links'),bs=[...doc.querySelectorAll('.btn')];
+const lr=L.getBoundingClientRect();const se=doc.scrollingElement;
+pre.textContent=`links w=${Math.round(lr.width)} scrollW=${L.scrollWidth} bottom=${Math.round(lr.bottom)}\n`+bs.map(b=>{const r=b.getBoundingClientRect();return `${b.textContent.trim()}: x${Math.round(r.left)} w${Math.round(r.width)} y${Math.round(r.top)}`}).join('\n')+`\ndocH=${se.scrollHeight} viewH=${h} lotusW=${Math.round(doc.querySelector('.lotus').getBoundingClientRect().width)}`;}catch(e){pre.textContent='err '+e}},2500);});
+</script></body></html>
