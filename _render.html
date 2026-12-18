@@ -4,7 +4,7 @@
 <script>
 const q=new URLSearchParams(location.search), c=q.get('c'), sizes=(q.get('s')||'375x667').split(',');
 const base=location.href.replace(/_render\.html.*$/,'');
-const src=base+'index.html';
+const src=base+(q.get('f')||'index.html');
 sizes.forEach(sz=>{const [w,h]=sz.split('x').map(Number);const d=document.createElement('div');d.className='f';
 d.innerHTML=`<b>${sz}</b>`;const f=document.createElement('iframe');f.width=w;f.height=h;f.src=src;d.appendChild(f);
 const pre=document.createElement('pre');d.appendChild(pre);document.getElementById('out').appendChild(d);
